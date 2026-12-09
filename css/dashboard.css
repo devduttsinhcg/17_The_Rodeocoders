@@ -213,7 +213,7 @@
 /* Alert Cards */
 .alerts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 14px;
 }
 
@@ -241,16 +241,26 @@
 .alert-card-top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   margin-bottom: 8px;
 }
+
+.alert-card-top > div:first-child { min-width: 0; }
+.alert-card-top .filter-pills { flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; }
+.alert-name-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 6px; }
+.alert-farmer-id { flex: 0 0 auto; color: var(--text-muted); font-size: .78rem; font-weight: 700; white-space: nowrap; }
 
 .alert-card h3 {
   margin: 0;
   font-size: 0.98rem;
   color: var(--navy);
 }
+
+.farmers-data-table { min-width: 940px; }
+.farmers-data-table th:first-child,
+.farmers-data-table td:first-child,
+.farmers-data-table .num-col { white-space: nowrap; }
 
 .alert-meta {
   display: grid;
@@ -265,9 +275,24 @@
 }
 
 .alert-reasons {
-  margin: 6px 0;
-  padding-left: 18px;
-  font-size: 0.83rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+
+.alert-reason-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #f6f8f5;
+  color: var(--text-muted);
+  font-size: .74rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .alert-action-box {

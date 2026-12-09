@@ -118,42 +118,15 @@ window.FairCanal.Auth = {
         var matchName = acc.name.toLowerCase() === search;
         var matchFarmerId = acc.farmerId && acc.farmerId.toLowerCase() === search;
         if (matchEmail || matchName || matchFarmerId) {
+          if (String(acc.password || "") !== String(password || "")) {
+            return { ok: false, error: "The password is incorrect." };
+          }
           return saveCurrentSession(acc);
         }
       }
     }
 
-    if (userRole === "farmer" && window.FairCanal.FarmersData && search) {
-      var farmers = window.FairCanal.FarmersData.getFarmers();
-      for (var j = 0; j < farmers.length; j++) {
-        var f = farmers[j];
-        if (f.id.toLowerCase() === search || f.name.toLowerCase() === search) {
-          return saveCurrentSession({
-            id: "FRM-" + f.id,
-            role: "farmer",
-            name: f.name,
-            email: f.id.toLowerCase() + "@farm.in",
-            farmerId: f.id
-          });
-        }
-      }
-    }
-
-    var displayName = makeDisplayName(rawInput, userRole);
-    var email = makeEmailFromName(rawInput, displayName, userRole);
-    var prefix = userRole === "officer" ? "OFF-" : "FRM-";
-    var newAccount = {
-      id: prefix + (accounts.length + 1),
-      role: userRole,
-      name: displayName,
-      email: email,
-      password: String(password || ""),
-      farmerId: userRole === "farmer" ? createNewFarmerRecord(displayName) : null
-    };
-
-    accounts.push(newAccount);
-    window.FairCanal.Storage.setItem(window.FairCanal.Storage.KEYS.AUTH_ACCOUNTS, accounts);
-    return saveCurrentSession(newAccount);
+    return { ok: false, error: "No account found for those details. Please sign up first." };
   },
 
   signup: function (data) {
@@ -163,7 +136,7 @@ window.FairCanal.Auth = {
 
     var name = String(info.name || "").trim();
     if (!name) {
-      name = userRole === "farmer" ? "New Farmer" : "New Officer";
+      return { ok: false, error: "Please enter your full name." };
     }
 
     var email = String(info.email || "").trim();
@@ -171,12 +144,16 @@ window.FairCanal.Auth = {
       email = makeEmailFromName("", name, userRole);
     }
 
+    if (String(info.password || "").length < 4) {
+      return { ok: false, error: "Choose a password with at least 4 characters." };
+    }
+    if (String(info.password || "") !== String(info.confirmPassword || "")) {
+      return { ok: false, error: "Passwords do not match." };
+    }
+
     for (var i = 0; i < accounts.length; i++) {
       if (accounts[i].email.toLowerCase() === email.toLowerCase() && accounts[i].role === userRole) {
-        accounts[i].name = name;
-        accounts[i].password = String(info.password || "");
-        window.FairCanal.Storage.setItem(window.FairCanal.Storage.KEYS.AUTH_ACCOUNTS, accounts);
-        return saveCurrentSession(accounts[i]);
+        return { ok: false, error: "An account with that email already exists. Please log in." };
       }
     }
 
@@ -231,6 +208,11 @@ window.FairCanal.Auth = {
     var roleSelect = DOM.qs("#li-role");
     var query = window.location.search || "";
 
+    if (Auth.getCurrentUser()) {
+      window.location.replace("dashboard.html");
+      return;
+    }
+
     if (query.indexOf("role=farmer") !== -1) {
       roleSelect.value = "farmer";
     } else if (query.indexOf("role=officer") !== -1) {
@@ -242,6 +224,11 @@ window.FairCanal.Auth = {
       var nameInput = DOM.qs("#li-email").value;
       var passInput = DOM.qs("#li-password").value;
       var result = Auth.login(nameInput, passInput, roleSelect.value);
+
+      if (!result.ok) {
+        DOM.showToast(result.error);
+        return;
+      }
 
       DOM.showToast("Welcome, " + result.user.name);
       setTimeout(function () {
@@ -268,6 +255,11 @@ window.FairCanal.Auth = {
     var landValInput = DOM.qs("#su-land-val");
     var landUnitSelect = DOM.qs("#su-land-unit");
     var previewBox = DOM.qs("#su-conversion-preview");
+
+    if (Auth.getCurrentUser()) {
+      window.location.replace("dashboard.html");
+      return;
+    }
 
     for (var i = 0; i < Fields.CROP_OPTIONS.length; i++) {
       var crop = Fields.CROP_OPTIONS[i];
@@ -315,17 +307,30 @@ window.FairCanal.Auth = {
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      var password = DOM.qs("#su-password").value;
+      var confirmPassword = DOM.qs("#su-confirm-password").value;
+      if (password !== confirmPassword) {
+        DOM.showToast("Passwords do not match.");
+        DOM.qs("#su-confirm-password").focus();
+        return;
+      }
       var result = Auth.signup({
         role: roleInput.value,
         name: DOM.qs("#su-name").value,
         email: DOM.qs("#su-email").value,
-        password: DOM.qs("#su-password").value,
+        password: password,
+        confirmPassword: confirmPassword,
         canalLocation: DOM.qs("#su-reach").value,
         cropType: cropSelect.value,
         cropStage: stageSelect.value,
         landValue: landValInput.value,
         landUnit: landUnitSelect.value
       });
+
+      if (!result.ok) {
+        DOM.showToast(result.error);
+        return;
+      }
 
       DOM.showToast("Account created! Welcome, " + result.user.name);
       setTimeout(function () {

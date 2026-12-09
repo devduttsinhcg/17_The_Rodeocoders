@@ -1,20 +1,20 @@
 /* SamJal - Smart Canal Water Management Design System */
 :root {
-  --primary: #0878c9;
-  --primary-dark: #065a98;
-  --primary-light: #eaf7fc;
-  --secondary: #176b45;
-  --secondary-dark: #115234;
-  --secondary-light: #e8f5ee;
-  --navy: #172f43;
-  --bg: #ffffff;
-  --bg-soft: #eaf7fc;
-  --surface: #ffffff;
-  --surface-alt: #f4fbfe;
-  --text: #172f43;
-  --text-muted: #4b657a;
-  --border: #cce6f4;
-  --border-strong: #9ccde8;
+  --primary: #167c75;
+  --primary-dark: #115e59;
+  --primary-light: #e5f2ef;
+  --secondary: #557c36;
+  --secondary-dark: #3e6128;
+  --secondary-light: #edf3e5;
+  --navy: #173b39;
+  --bg: #f7f8f3;
+  --bg-soft: #eef2e8;
+  --surface: #fffefa;
+  --surface-alt: #f5f6ef;
+  --text: #243b38;
+  --text-muted: #647671;
+  --border: #dce5da;
+  --border-strong: #b9cbb8;
 
   --high-bg: #fee2e2;
   --high-text: #b91c1c;
@@ -28,11 +28,11 @@
   --low-text: #15803d;
   --low-border: #86efac;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 2px 8px rgba(23, 47, 67, 0.06);
-  --shadow-md: 0 8px 22px rgba(8, 120, 201, 0.11);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 3px 12px rgba(28, 55, 46, 0.055);
+  --shadow-md: 0 12px 30px rgba(28, 55, 46, 0.11);
 }
 
 *,
@@ -42,13 +42,13 @@
 }
 
 html {
-  font-size: 17.5px;
+  font-size: 17px;
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  font-family: "DM Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.5;
@@ -762,66 +762,16 @@ table.data-table {
   }
 }
 
-.page-header,
-.dash-canal-hero,
-.notice-banner,
-.card,
-.kpi-card,
-.alert-card,
-.problem-item,
-.solution-card,
-.step-card,
-.coverage-card,
-.transparency-strip,
-.feature-mini-card,
-.footer-grid > div {
-  animation: fadeSlideUp 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease-out;
+.page-header, .dash-canal-hero, .notice-banner, .card, .kpi-card,
+.alert-card, .problem-item, .solution-card, .step-card, .coverage-card,
+.transparency-strip, .feature-mini-card, .footer-grid > div {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
 }
 
-.kpi-card:nth-child(2),
-.problem-item:nth-child(2),
-.step-card:nth-child(2),
-.coverage-card:nth-child(2),
-.alert-card:nth-child(2),
-.footer-grid > div:nth-child(2) { animation-delay: 90ms; }
-
-.kpi-card:nth-child(3),
-.problem-item:nth-child(3),
-.step-card:nth-child(3),
-.alert-card:nth-child(3),
-.footer-grid > div:nth-child(3) { animation-delay: 180ms; }
-
-.kpi-card:nth-child(4),
-.step-card:nth-child(4),
-.alert-card:nth-child(4),
-.footer-grid > div:nth-child(4) { animation-delay: 270ms; }
-
-.kpi-card:nth-child(5),
-.alert-card:nth-child(5) { animation-delay: 360ms; }
-
-.kpi-card:hover,
-.alert-card:hover,
-.problem-item:hover,
-.solution-card:hover,
-.step-card:hover,
-.coverage-card:hover,
-.transparency-strip:hover {
-  transform: translateY(-4px);
-}
-
-@supports (animation-timeline: view()) {
-  .landing-section .section-kicker,
-  .landing-section .section-heading,
-  .landing-section .section-sub,
-  .landing-section .problem-item,
-  .landing-section .step-card,
-  .landing-section .transparency-strip,
-  .landing-section .coverage-card,
-  .site-footer .footer-grid > div {
-    animation-timeline: view();
-    animation-range: entry 0% cover 26%;
-  }
+.kpi-card:hover, .alert-card:hover, .problem-item:hover, .solution-card:hover,
+.step-card:hover, .coverage-card:hover, .transparency-strip:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,12 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/utils/theme.js"></script>
+  <script>
+    try {
+      if (sessionStorage.getItem("samjal-route-enter") === "1") {
+        sessionStorage.removeItem("samjal-route-enter");
+        document.documentElement.classList.add("route-entering");
+      }
+    } catch (_) {}
+  </script>
   <title>Login — SamJal</title>
   <link rel="icon" type="image/png" href="assets/images/samjal-logo.png">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" href="css/forms.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 <body data-page="login">
   <header class="site-header">
@@ -146,5 +157,14 @@
   <script src="js/utils/auth.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+  <script src="js/animations/intro.js"></script>
+  <script src="js/animations/hero.js"></script>
+  <script src="js/animations/scroll.js"></script>
+  <script src="js/animations/interactions.js"></script>
+  <script src="js/animations/dashboard.js"></script>
+  <script src="js/animations/transitions.js"></script>
 </body>
 </html>

@@ -32,6 +32,20 @@ window.FairCanal.DrynessAlerts = {
 
       var highWait = waitDays >= ALERT_RULES.highWaitDays;
       var highDeficit = deficitPct >= ALERT_RULES.highDeficitPct;
+      var riskReasons = [];
+      if (waitDays >= ALERT_RULES.highWaitDays) {
+        riskReasons.push("Long wait: " + waitDays + " days");
+      } else if (waitDays >= ALERT_RULES.mediumWaitDays) {
+        riskReasons.push("Waiting: " + waitDays + " days");
+      }
+      if (highDeficit) {
+        riskReasons.push("Severe deficit: " + deficitPct + "%");
+      } else if (deficitPct >= ALERT_RULES.mediumDeficitPct) {
+        riskReasons.push("Deficit: " + deficitPct + "%");
+      }
+      if (isCritical) {
+        riskReasons.push("Critical crop stage");
+      }
       var level = "LOW RISK";
 
       if ((highWait && isCritical) || (highDeficit && highWait) || (highDeficit && isCritical)) {
@@ -53,6 +67,7 @@ window.FairCanal.DrynessAlerts = {
         deficitPct: deficitPct,
         daysSinceLastIrrigation: waitDays,
         expectedAllocated: waterByFarmer[farmer.id] || 0,
+        riskReasons: riskReasons,
         level: level
       });
     }
@@ -88,7 +103,13 @@ window.FairCanal.DrynessAlerts = {
 
       var headerLeft = DOM.el("div", {
         children: [
-          DOM.el("h3", { text: alert.farmerName + " (" + alert.farmerId + ")" }),
+          DOM.el("div", {
+            className: "alert-name-row",
+            children: [
+              DOM.el("h3", { text: alert.farmerName }),
+              DOM.el("span", { className: "alert-farmer-id", text: alert.farmerId })
+            ]
+          }),
           DOM.el("div", { className: "small-text muted", text: alert.cropType })
         ]
       });
@@ -113,10 +134,19 @@ window.FairCanal.DrynessAlerts = {
         ]
       });
 
+      var reasonLabels = alert.riskReasons && alert.riskReasons.length
+        ? alert.riskReasons
+        : ["No elevated stress indicators"];
+      var reasonChips = [];
+      for (var reasonIndex = 0; reasonIndex < reasonLabels.length; reasonIndex++) {
+        reasonChips.push(DOM.el("span", { className: "alert-reason-chip", text: reasonLabels[reasonIndex] }));
+      }
+
       container.appendChild(DOM.el("article", {
         className: cardClass,
         children: [
           DOM.el("div", { className: "alert-card-top", children: [headerLeft, headerRight] }),
+          DOM.el("div", { className: "alert-reasons", attrs: { "aria-label": "Reasons for this risk level" }, children: reasonChips }),
           detailsBox
         ]
       }));

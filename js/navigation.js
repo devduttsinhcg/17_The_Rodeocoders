@@ -7,20 +7,24 @@ function renderHeaderAuthButtons() {
   var slot = DOM.qs("#fcw-auth-slot");
   var isLanding = document.body && document.body.getAttribute("data-page") === "landing";
 
-  if (!slot || !Auth || isLanding) {
+  if (!Auth) {
     return;
   }
+  var user = Auth.getCurrentUser();
+  if (isLanding) {
+    var loginLinks = DOM.qsa('a[href^="login.html"], a[href^="signup.html"]');
+    for (var i = 0; i < loginLinks.length; i++) loginLinks[i].classList.toggle("hidden", Boolean(user));
+  }
+  if (!slot) return;
   DOM.clearEl(slot);
 
-  var user = Auth.getCurrentUser();
   if (user) {
     var roleText = user.role === "officer" ? "Officer: " : "Farmer: ";
-    var firstName = user.name.split(" ")[0];
     var pill = DOM.el("span", {
       className: "auth-pill",
       children: [
         DOM.el("span", { className: "auth-pill-dot" }),
-        DOM.el("span", { text: roleText + firstName })
+        DOM.el("span", { text: roleText + user.name })
       ]
     });
     slot.appendChild(pill);
@@ -91,6 +95,7 @@ window.FairCanal.Navigation = {
     }
 
     window.FairCanal.I18n.initLanguageSelector();
+    if (window.FairCanal.Theme) window.FairCanal.Theme.init();
     renderHeaderAuthButtons();
   }
 };

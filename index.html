@@ -3,13 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/utils/theme.js"></script>
+  <script>
+    try {
+      if (sessionStorage.getItem("samjal-route-enter") === "1") {
+        sessionStorage.removeItem("samjal-route-enter");
+        document.documentElement.classList.add("route-entering");
+      }
+    } catch (_) {}
+  </script>
+  <script>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("has-opening-simulation");
+    }
+  </script>
   <title>SamJal — Smart Canal Water Management</title>
   <link rel="icon" type="image/png" href="assets/images/samjal-logo.png">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/landing.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 <body data-page="landing">
+  <section class="opening-simulation" id="opening-simulation" aria-labelledby="opening-title" role="dialog" aria-modal="true">
+    <div class="opening-simulation-inner">
+      <div class="opening-brand"><img src="assets/images/samjal-logo.png" alt="" class="opening-logo"><span>SamJal</span></div>
+      <p class="opening-kicker">FAIR CANAL WATER SHARING</p>
+      <h1 id="opening-title">One canal.<br><span>Every field in balance.</span></h1>
+      <p class="opening-copy">A clearer way to guide water from the main channel to every reach.</p>
+      <svg class="opening-canal" viewBox="0 0 780 230" role="img" aria-labelledby="canal-title canal-desc">
+        <title id="canal-title">Water moving from canal to fields</title>
+        <desc id="canal-desc">A water channel branches to three field reaches.</desc>
+        <path class="canal-bed" d="M36 90 H744" /><path class="canal-water" d="M36 90 H744" />
+        <path class="branch-bed" d="M170 90 V158 M390 90 V158 M610 90 V158" />
+        <path class="branch-water branch-head" d="M170 90 V158" /><path class="branch-water branch-middle" d="M390 90 V158" /><path class="branch-water branch-tail" d="M610 90 V158" />
+        <g class="field field-head"><path d="M116 171 H224 M128 183 H212 M140 195 H200"/><circle cx="170" cy="158" r="5"/></g>
+        <g class="field field-middle"><path d="M336 171 H444 M348 183 H432 M360 195 H420"/><circle cx="390" cy="158" r="5"/></g>
+        <g class="field field-tail"><path d="M556 171 H664 M568 183 H652 M580 195 H640"/><circle cx="610" cy="158" r="5"/></g>
+      </svg>
+      <div class="opening-reaches" aria-hidden="true"><span>HEAD REACH</span><span>MIDDLE REACH</span><span>TAIL REACH</span></div>
+      <div class="opening-footer"><span class="opening-status"><i></i> WATER FLOWING THROUGH THE SYSTEM</span></div>
+    </div>
+  </section>
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand-link">
@@ -25,12 +61,14 @@
         <a href="index.html" class="nav-link active" data-i18n="nav_home">Home</a>
         <a href="#problem" class="nav-link" data-i18n="nav_about">About</a>
         <a href="#how-it-works" class="nav-link" data-i18n="nav_how">How It Works</a>
+        <a href="#allocation-preview" class="nav-link">Live Plan</a>
         <a href="login.html" class="nav-link" data-i18n="nav_login">Login</a>
         <a href="signup.html" class="nav-link" data-i18n="nav_signup">Sign Up</a>
       </nav>
 
       <div class="header-actions">
         <select id="fcw-lang-select" class="lang-select" aria-label="Select Language"></select>
+        <div id="fcw-auth-slot"></div>
       </div>
     </div>
   </header>
@@ -54,6 +92,29 @@
           <div class="hero-actions">
             <a href="login.html" class="hero-cta" data-i18n="nav_login">Login</a>
             <a href="signup.html" class="hero-secondary" data-i18n="btn_signup">Sign Up</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platform" class="landing-section platform-overview">
+      <div class="container platform-overview-grid">
+        <figure class="platform-image-wrap">
+          <img src="assets/images/canal-farmland.jpg" alt="Canal running beside cultivated farmland" class="platform-image">
+          <figcaption><span class="platform-image-dot"></span> Distributary Canal D-4 <span>Head · Middle · Tail</span></figcaption>
+        </figure>
+        <div class="platform-copy">
+          <span class="section-kicker">A clearer view of the canal</span>
+          <h2 class="section-heading">From available supply to each field’s next turn</h2>
+          <p class="section-sub">Follow water across the canal reaches, review the proposed irrigation turns, and spot fields that may need attention.</p>
+          <ul class="platform-checklist">
+            <li><span aria-hidden="true">✓</span> See demand and planned allocation by reach</li>
+            <li><span aria-hidden="true">✓</span> Review farmer turns and priority reasons</li>
+            <li><span aria-hidden="true">✓</span> Keep field risk alerts close to the schedule</li>
+          </ul>
+          <div class="platform-actions">
+            <a href="dashboard.html" class="btn btn-primary">Explore the dashboard</a>
+            <a href="demand.html" class="platform-text-link">See the demand plan <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -122,6 +183,71 @@
       </div>
     </section>
 
+    <section id="allocation-preview" class="allocation-studio" aria-labelledby="allocation-title">
+      <div class="allocation-studio-inner container">
+        <div class="allocation-studio-heading">
+          <span class="allocation-kicker"><i></i> SAMJAL · DISTRIBUTION ENGINE</span>
+          <h2 id="allocation-title">Water reaches every field.<br><span>The plan shows how.</span></h2>
+          <p>Follow one available supply through Head, Middle and Tail. Change the supply to see the schedule recalculate from this browser’s field records.</p>
+        </div>
+
+        <div class="allocation-workbench">
+          <div class="allocation-map-column">
+            <div class="allocation-map-frame">
+              <div class="allocation-map-meta"><span>CANAL D-4</span><span>FLOW DIRECTION <b aria-hidden="true">→</b></span></div>
+              <svg class="allocation-map" viewBox="0 0 900 470" role="img" aria-labelledby="allocation-map-title allocation-map-desc">
+                <title id="allocation-map-title">SamJal water distribution through three canal reaches</title>
+                <desc id="allocation-map-desc">Water travels from the canal intake to fields at the Head, Middle and Tail reaches.</desc>
+                <defs>
+                  <linearGradient id="canal-gradient" x1="0" x2="1">
+                    <stop offset="0" stop-color="#51c2cf"/><stop offset=".56" stop-color="#73d8bb"/><stop offset="1" stop-color="#d0f05d"/>
+                  </linearGradient>
+                  <filter id="canal-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <path class="map-canal-bed" d="M68 184 C214 157 310 207 448 184 S691 160 832 188"/>
+                <path class="map-canal-flow" d="M68 184 C214 157 310 207 448 184 S691 160 832 188"/>
+                <path class="map-branch-bed" d="M240 177 C239 248 209 271 183 325 M452 184 C450 244 454 276 454 328 M680 173 C687 234 714 279 739 326"/>
+                <path class="map-branch-flow" data-map-reach="Head" d="M240 177 C239 248 209 271 183 325"/>
+                <path class="map-branch-flow" data-map-reach="Middle" d="M452 184 C450 244 454 276 454 328"/>
+                <path class="map-branch-flow" data-map-reach="Tail" d="M680 173 C687 234 714 279 739 326"/>
+                <g class="map-intake"><circle cx="68" cy="184" r="12"/><text x="68" y="224">INTAKE</text></g>
+                <g class="map-node" data-map-node="Head"><circle cx="240" cy="177" r="8"/><text x="240" y="142">HEAD</text></g>
+                <g class="map-node" data-map-node="Middle"><circle cx="452" cy="184" r="8"/><text x="452" y="149">MIDDLE</text></g>
+                <g class="map-node" data-map-node="Tail"><circle cx="680" cy="173" r="8"/><text x="680" y="138">TAIL</text></g>
+                <g class="map-field map-field-head"><path d="M126 345h112m-101 18h91m-78 18h65"/><path d="M178 326v55"/></g>
+                <g class="map-field map-field-middle"><path d="M398 347h112m-101 18h91m-78 18h65"/><path d="M453 328v55"/></g>
+                <g class="map-field map-field-tail"><path d="M684 345h112m-101 18h91m-78 18h65"/><path d="M738 326v57"/></g>
+                <circle class="map-droplet" r="5"/><circle class="map-droplet map-droplet-late" r="3"/>
+              </svg>
+              <div class="allocation-map-legend"><span><i></i> Canal supply</span><span><i></i> Field reaches</span><span class="allocation-map-unit">m³ / cycle</span></div>
+            </div>
+
+            <div class="allocation-control-panel">
+              <div class="allocation-control-top"><label for="allocation-supply">Available canal supply</label><output id="allocation-supply-output" for="allocation-supply">— m³</output></div>
+              <input id="allocation-supply" class="allocation-supply-slider" type="range" min="0" max="7000" step="100" value="4200" aria-describedby="allocation-preview-note">
+              <div class="allocation-slider-scale"><span>0 m³</span><span>7,000 m³</span></div>
+              <p id="allocation-preview-note">Preview only. Changing supply here does not save canal settings.</p>
+            </div>
+          </div>
+
+          <div class="allocation-results-column">
+            <div class="allocation-summary">
+              <div><span>TOTAL DEMAND</span><strong id="allocation-total-demand">—</strong></div>
+              <div><span>PLANNED SHARE</span><strong id="allocation-total-planned">—</strong></div>
+              <div><span>FIELDS IN PLAN</span><strong id="allocation-farmer-count">—</strong></div>
+            </div>
+            <div class="allocation-reaches" aria-label="Planned water by canal reach">
+              <article class="allocation-reach" data-reach="Head"><div class="allocation-reach-heading"><span><i>01</i> HEAD REACH</span><strong id="allocation-head-value">—</strong></div><div class="allocation-track"><span id="allocation-head-fill"></span></div><p id="allocation-head-meta">Demand and planned share</p></article>
+              <article class="allocation-reach" data-reach="Middle"><div class="allocation-reach-heading"><span><i>02</i> MIDDLE REACH</span><strong id="allocation-middle-value">—</strong></div><div class="allocation-track"><span id="allocation-middle-fill"></span></div><p id="allocation-middle-meta">Demand and planned share</p></article>
+              <article class="allocation-reach" data-reach="Tail"><div class="allocation-reach-heading"><span><i>03</i> TAIL REACH</span><strong id="allocation-tail-value">—</strong></div><div class="allocation-track"><span id="allocation-tail-fill"></span></div><p id="allocation-tail-meta">Demand and planned share</p></article>
+            </div>
+            <div class="allocation-principles"><span>PRIORITY IS BASED ON</span><div><b>Crop stage</b><b>Wait time</b><b>Previous shortfall</b><b>Canal reach</b></div></div>
+            <div class="allocation-next-turn"><div class="allocation-next-label"><span>FIRST PLANNED TURN</span><a href="demand.html">Open full plan <span aria-hidden="true">→</span></a></div><div id="allocation-first-turn" aria-live="polite"><strong>Calculating the current plan…</strong></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="canal-coverage" class="landing-section">
       <div class="container">
         <span class="section-kicker" data-i18n="sec_coverage_kicker">Made for Real Farms</span>
@@ -135,6 +261,42 @@
             <h3 data-i18n="cov_farmer_title">Farmers Can Speak Up Directly</h3>
             <p data-i18n="cov_farmer_desc">Need water urgently? Send a request with your reason from the Farmer Portal so the canal officer sees it right next to your turn.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="for-everyone" class="landing-section landing-section-alt role-access-section">
+      <div class="container">
+        <span class="section-kicker">One canal, shared understanding</span>
+        <h2 class="section-heading">Useful to the people who manage water and the people who grow with it</h2>
+        <p class="section-sub">Each portal gives its users a focused view of the same irrigation cycle.</p>
+        <div class="role-access-grid">
+          <article class="role-access-card role-officer-card">
+            <span class="role-access-label">FOR CANAL OFFICERS</span>
+            <h3>Plan with the whole reach in view</h3>
+            <p>Update available supply, review demand and proposed turns, record priority reasons, and keep an eye on field alerts.</p>
+            <a href="login.html?role=officer" class="role-access-link">Open officer portal <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="role-access-card role-farmer-card">
+            <span class="role-access-label">FOR FARMERS</span>
+            <h3>Know your field and your turn</h3>
+            <p>Keep crop and land details current, check your irrigation turn, and send the officer a water request with its reason.</p>
+            <a href="login.html?role=farmer" class="role-access-link">Open farmer portal <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-cta-section">
+      <div class="container landing-cta-inner">
+        <div>
+          <span class="landing-cta-kicker">SAMJAL · FAIR CANAL WATER SHARING</span>
+          <h2>Make the next irrigation turn clearer.</h2>
+          <p>Bring field details, water needs, and turn schedules into one shared picture.</p>
+        </div>
+        <div class="landing-cta-actions">
+          <a href="signup.html" class="landing-cta-button">Create an account <span aria-hidden="true">→</span></a>
+          <a href="login.html" class="landing-cta-login">Already have an account? Log in</a>
         </div>
       </div>
     </section>
@@ -200,7 +362,26 @@
   <script src="js/utils/storage.js"></script>
   <script src="js/utils/dom.js"></script>
   <script src="js/utils/i18n.js"></script>
+  <script src="js/data/canal-data.js"></script>
+  <script src="js/data/fields-data.js"></script>
+  <script src="js/data/farmers-data.js"></script>
+  <script src="js/utils/auth.js"></script>
+  <script src="js/demand/calculate-demand.js"></script>
+  <script src="js/demand/generate-demand-allocation.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+  <script src="js/animations/intro.js"></script>
+  <script src="js/animations/hero.js"></script>
+  <script src="js/animations/water-canvas.js"></script>
+  <script src="js/animations/scenes.js"></script>
+  <script src="js/animations/scroll.js"></script>
+  <script src="js/animations/interactions.js"></script>
+  <script src="js/animations/dashboard.js"></script>
+  <script src="js/animations/transitions.js"></script>
+  <script src="js/animations/opening.js"></script>
+  <script src="js/animations/allocation-preview.js"></script>
 </body>
 </html>
